@@ -1,0 +1,43 @@
+# Build directories
+cmake-build-*/
+build/
+out/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+compile_commands.json
+
+# CLion
+.idea/
+*.iml
+
+# Compiled files
+*.o
+*.a
+*.so
+*.so.*
+*.out
+*.exe
+
+# Debugging
+core
+core.*
+
+# Logs
+*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Database files
+*.sql.backup
+*.dump
+
+# OS files
+.DS_Store
+Thumbs.db
