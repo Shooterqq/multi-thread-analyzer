@@ -5,6 +5,7 @@ RUN apt-get update && apt-get install -y \
     pkg-config \
     libpcap-dev \
     libpqxx-dev \
+    libgtest-dev \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

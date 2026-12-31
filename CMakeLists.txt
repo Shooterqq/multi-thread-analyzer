@@ -1,9 +1,10 @@
-cmake_minimum_required(VERSION 4.4)
+cmake_minimum_required(VERSION 3.25)
 project(multi_thread_analyzer)
 
 set(CMAKE_CXX_STANDARD 23)
 
 find_package(PkgConfig REQUIRED)
+find_package(GTest REQUIRED)
 
 pkg_check_modules(PCAP REQUIRED IMPORTED_TARGET libpcap)
 pkg_check_modules(PQXX REQUIRED IMPORTED_TARGET libpqxx)
@@ -17,3 +18,15 @@ target_link_libraries(multi_thread_analyzer
         PkgConfig::PCAP
         PkgConfig::PQXX
 )
+
+add_executable(unit_tests
+        tests/main.cpp
+)
+
+target_link_libraries(unit_tests
+        PRIVATE
+        GTest::gtest_main
+)
+
+include(GoogleTest)
+gtest_discover_tests(unit_tests)
